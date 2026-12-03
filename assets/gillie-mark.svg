@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Gillie Events N Decor monogram</title>
+  <circle cx="64" cy="64" r="59" fill="#682f39"/>
+  <circle cx="64" cy="64" r="53" fill="none" stroke="#d9b477" stroke-width="1.5"/>
+  <path d="M84 43c-5-8-13-12-23-12-19 0-33 15-33 34s14 34 33 34c11 0 20-5 26-13V62H60v10h16v10c-4 5-9 7-15 7-12 0-21-10-21-24s9-24 21-24c7 0 12 3 16 9z" fill="#fbf4e8"/>
+  <g transform="translate(91 31)" fill="#d9b477">
+    <ellipse cx="0" cy="-8" rx="3.3" ry="6"/><ellipse cx="0" cy="8" rx="3.3" ry="6"/>
+    <ellipse cx="-8" cy="0" rx="6" ry="3.3"/><ellipse cx="8" cy="0" rx="6" ry="3.3"/>
+    <ellipse cx="-5.7" cy="-5.7" rx="3.3" ry="6" transform="rotate(-45 -5.7 -5.7)"/>
+    <ellipse cx="5.7" cy="-5.7" rx="3.3" ry="6" transform="rotate(45 5.7 -5.7)"/>
+    <ellipse cx="-5.7" cy="5.7" rx="3.3" ry="6" transform="rotate(45 -5.7 5.7)"/>
+    <ellipse cx="5.7" cy="5.7" rx="3.3" ry="6" transform="rotate(-45 5.7 5.7)"/>
+    <circle r="3.2" fill="#fbf4e8"/>
+  </g>
+</svg>

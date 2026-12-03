@@ -17,8 +17,8 @@ The site files are at the repository root. In the repository, open **Settings �
 ## Business details used
 
 - Phone: +91 62002 28912
-- Address: Shop No. 32, 1st Floor, Capitol Hill, Main Road, Ranchi, Jharkhand 834001
+- Address: Shop No. 32, 1st Floor, Capitol Hill, Main Road, Maulana Azad Colony, Hindpiri, Ranchi, Jharkhand 834001
 - WedMeGood profile: https://www.wedmegood.com/profile/Gillie-Events-and-Decor-793515
 - WedMeGood lists 117 portfolio photos, 9 reviews and no videos on the profile at time of research.
 
-The page links to the business’s actual WedMeGood portfolio. Decorative photos on this page are inspiration images from Unsplash and are not presented as Gillie Events N Decor’s completed work. Replace them with approved business portfolio photos/videos when supplied. Public listings can change, so confirm the contact details and profile metrics with the business before treating them as definitive.
+The ten displayed photographs were downloaded from the business’s public WedMeGood portfolio and are credited on the site. The profile showed 0 videos when checked on 03 Dec 2026, so no video is embedded. Add a video only after receiving a Gillie-owned clip or official video link. Public listings can change, so confirm contact details and profile metrics with the business.

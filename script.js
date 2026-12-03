@@ -1,11 +1,10 @@
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    }
+    // Replaying on exit and re-entry animates sections while scrolling up too.
+    entry.target.classList.toggle('is-visible', entry.isIntersecting);
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.08, rootMargin: '0px 0px -3% 0px' });
 document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
 
 const toggle = document.querySelector('.menu-toggle');
@@ -21,16 +20,28 @@ nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =
 }));
 document.querySelector('#year').textContent = new Date().getFullYear();
 
-// Scroll-linked depth movement gives the hero a gentle 3D parallax effect.
-const scene = document.querySelector('.hero-scene');
-let ticking = false;
-window.addEventListener('scroll', () => {
-  if (!scene || ticking || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  ticking = true;
-  requestAnimationFrame(() => {
-    const progress = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
-    scene.style.setProperty('--scroll-depth', `${progress * 12}px`);
-    scene.style.transform = `perspective(1200px) translateY(${progress * 24}px) rotateX(${progress * -2}deg)`;
-    ticking = false;
+// Scroll-linked 3D depth follows the viewport position in either direction.
+const depthItems = document.querySelectorAll('.hero-scene, .story-image, .scroll-depth');
+let framePending = false;
+function updateDepth() {
+  depthItems.forEach((item) => {
+    const rect = item.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+    item.style.setProperty('--depth-y', `${((progress - 0.5) * 30).toFixed(1)}px`);
+    item.style.setProperty('--depth-rotate', `${((progress - 0.5) * -5).toFixed(1)}deg`);
   });
+  const hero = document.querySelector('.hero-scene');
+  if (hero && !reduceMotion) {
+    const rect = hero.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+    hero.style.transform = `perspective(1200px) translate3d(0, ${(progress - 0.5) * -18}px, 0) rotateX(${(progress - 0.5) * 5}deg) rotateY(${(progress - 0.5) * -3}deg)`;
+  }
+  framePending = false;
+}
+window.addEventListener('scroll', () => {
+  if (reduceMotion || framePending) return;
+  framePending = true;
+  requestAnimationFrame(updateDepth);
 }, { passive: true });
+window.addEventListener('resize', updateDepth, { passive: true });
+updateDepth();
